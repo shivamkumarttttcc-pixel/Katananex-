@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Katananex – Fruit Cutting</title>
+<style>
+:root{--bg:#101020;--panel:#1b1b35;--pink:#ff4fa3;--gold:#ffd45a;--text:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#28204d,#101020 65%);color:var(--text);font-family:system-ui,Arial;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#101020cc;position:sticky;top:0}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;color:#ff75b7}.coins{background:#28213e;border:1px solid #57436f;border-radius:22px;padding:8px 12px;color:var(--gold);font-weight:800}
+main{max-width:720px;margin:auto;padding:14px}.card{background:#1b1b35;border:1px solid #39345b;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0004}
+h1{font-size:26px;margin:4px 0}p{color:#c9c7dc;line-height:1.5}.stats{display:flex;gap:10px}.stat{flex:1;background:#121226;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--gold)}
+button{border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:800;background:linear-gradient(90deg,#ff4fa3,#9c5cff);color:white;cursor:pointer}
+button.secondary{background:#343452}button:disabled{opacity:.5}
+#arena{height:390px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#151d3d,#27365c 70%,#24503d);touch-action:none}
+#arena:after{content:"";position:absolute;bottom:0;left:0;right:0;height:40px;background:#246044}
+.fruit{position:absolute;font-size:48px;user-select:none;filter:drop-shadow(0 5px 5px #0008);transform:translate(-50%,-50%)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#080817bb;padding:18px;z-index:3}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:#101020;color:white;margin:5px 0 12px}
+small{color:#aaa}.adslot{border:1px dashed #8174a5;border-radius:12px;padding:10px;text-align:center;color:#c9c1dc;background:#17172a;margin:10px 0}
+#admin{display:none}.notice{font-size:12px;color:#ffdc8a}
+</style></head>
+<body>
+<header><div class="logo">KATANANEX</div><div class="coins">🪙 <span id="coinTop">0</span></div></header>
+<main>
+<section id="home">
+<div class="card"><h1>🍉 Fruit Cutting</h1><p>60 सेकंड में फल काटो और अपना स्कोर बनाओ।</p>
+<div class="stats"><div class="stat">समय<b>30s</b></div><div class="stat">गेम स्कोर<b id="best">0</b></div><div class="stat">कॉइन<b id="coinHome">0</b></div></div>
+<div class="adslot">विज्ञापन स्लॉट – यहाँ स्वीकृत विज्ञापन नेटवर्क का विज्ञापन दिखेगा।</div>
+<button id="start">गेम शुरू करें</button>
+<p class="notice">यह शुरुआती डेमो है। कॉइन केवल टेस्ट पॉइंट हैं; इनका नकद मूल्य या बैंक रिडेम्पशन उपलब्ध नहीं है।</p></div>
+<div class="card"><div class="row"><b>आपका वॉलेट</b><b>🪙 <span id="wallet">0</span> कॉइन</b></div><p>यह डेमो ब्राउज़र में ही पॉइंट सेव करता है।</p></div>
+</section>
+<section id="game" class="hidden">
+<div class="row card"><b>⏱️ <span id="time">60</span> सेकंड</b><b>स्कोर: <span id="score">0</span></b></div>
+<div id="arena"><div id="ready" class="overlay"><h2>तैयार हो?</h2><p>फल पर उंगली/माउस से स्वाइप करो।</p><button id="go">शुरू करें</button></div></div>
+<div class="adslot">गेम के दौरान विज्ञापन स्लॉट (नीचे)</div>
+</section>
+<section id="result" class="hidden"><div class="card"><h1>गेम समाप्त!</h1><p>तुम्हारा स्कोर: <b id="finalScore">0</b></p><p>डेमो रिवॉर्ड: <b id="earned">0</b> कॉइन</p><div class="adslot">गेम के बाद विज्ञापन स्लॉट – स्वीकृत विज्ञापन नेटवर्क से जोड़ना बाकी है।</div><button id="again">फिर खेलें</button></div></section>
+<section id="admin" class="card"><h2>डेमो Admin Panel</h2><p>यह केवल इसी डिवाइस का लोकल डेमो कंट्रोल है, सुरक्षित लाइव एडमिन पैनल नहीं।</p><label>प्रति गेम कॉइन (10–15)</label><input id="reward" type="number" min="10" max="15" value="10"><label>गेम टाइम (सेकंड)</label><input id="duration" type="number" min="10" max="30" value="30"><button id="saveAdmin">सेटिंग सेव करें</button><button class="secondary" id="closeAdmin">बंद करें</button></section>
+<div class="row"><small>Katananex prototype</small><button class="secondary" id="adminBtn">Admin</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let coins=+(localStorage.knCoins||0),best=+(localStorage.knBest||0),duration=30,reward=10,score=0,left=60,timer=null,spawn=null,running=false;
+function refresh(){['coinTop','coinHome','wallet'].forEach(id=>$(id).textContent=coins);$('best').textContent=best}
+refresh();$('best').textContent=best;
+function show(id){['home','game','result','admin'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+$('start').onclick=()=>{$('ready').classList.remove('hidden');show('game')};
+$('go').onclick=()=>{score=0;left=duration;$('score').textContent=0;$('time').textContent=left;$('ready').classList.add('hidden');running=true;
+timer=setInterval(()=>{left--;$('time').textContent=left;if(left<=0)endGame()},1000);spawn=setInterval(makeFruit,650);};
+const fruits=['🍉','🍊','🍎','🍓','🍍','🥝','🍑','🍋'];
+function makeFruit(){if(!running)return;let f=document.createElement('div');f.className='fruit';f.textContent=fruits[Math.floor(Math.random()*fruits.length)];f.style.left=(8+Math.random()*84)+'%';f.style.top=(18+Math.random()*70)+'%';$('arena').appendChild(f);let life=setTimeout(()=>f.remove(),1100);f.addEventListener('pointerdown',e=>{if(!running)return;clearTimeout(life);f.remove();score++;$('score').textContent=score;});}
+function endGame(){running=false;clearInterval(timer);clearInterval(spawn);$('arena').querySelectorAll('.fruit').forEach(x=>x.remove());let earned=score>0?reward:0;coins+=earned;best=Math.max(best,score);localStorage.knCoins=coins;localStorage.knBest=best;refresh();$('finalScore').textContent=score;$('earned').textContent=earned;show('result');}
+$('again').onclick=()=>show('home');
+$('adminBtn').onclick=()=>{show('admin');$('reward').value=reward;$('duration').value=duration};
+$('closeAdmin').onclick=()=>show('home');
+$('saveAdmin').onclick=()=>{reward=Math.max(10,Math.min(15,+$('reward').value||10));duration=Math.max(10,Math.min(30,+$('duration').value||30));alert('डेमो सेटिंग सेव हो गई');show('home')};
+</script></body></html>
